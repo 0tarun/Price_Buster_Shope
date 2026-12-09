@@ -1,11 +1,31 @@
+import { fetchJson } from '@/lib/apiClient';
 import catalogCache from '@/lib/catalogCache';
-import { getProducts } from '@/services/catalogApi';
+import { catalogApiV1Url, getProducts } from '@/services/catalogApi';
 
 export async function getProduct(id) {
   const cacheKey = `product:${id}`;
   if (catalogCache.has(cacheKey)) return catalogCache.get(cacheKey);
 
-  const product = (await getProducts()).find((item) => item.id === id || item.slug === id);
+  const normalizedId = String(id || '').trim().toLowerCase();
+  const products = await getProducts();
+  let product = products.find(
+    (item) =>
+      item.id === id ||
+      item.slug === id ||
+      item.mongoId === id ||
+      item._id === id ||
+      item.slug?.toLowerCase() === normalizedId ||
+      item.id?.toLowerCase() === normalizedId,
+  );
+
+  if (!product) {
+    try {
+      product = await fetchJson(`${catalogApiV1Url}/products/${encodeURIComponent(id)}`);
+    } catch {
+      // ignore and throw standard not found below
+    }
+  }
+
   if (!product) throw new Error('Product not found');
   catalogCache.set(cacheKey, product);
   return product;

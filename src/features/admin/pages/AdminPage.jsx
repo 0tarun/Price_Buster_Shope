@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { ImagePlus, LogOut, PackagePlus, Pencil, Trash2 } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { Film, ImagePlus, LayoutDashboard, LogOut, Package, PackagePlus, Pencil, Search, Sparkles, Trash2 } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import CloudImage from '@/components/ui/CloudImage';
 import { useCategoryTree } from '@/features/catalog/hooks/useCategoryTree';
@@ -39,6 +39,9 @@ const emptyProduct = {
   imageFiles: [],
   imagePublicIds: [],
   imagePublicId: '',
+  videoUrl: '',
+  videoPublicId: '',
+  videoFile: null,
 };
 
 const emptyHero = {
@@ -134,6 +137,9 @@ function productToForm(product, categoryOptions = []) {
     deliveryEta: product.delivery?.eta || '',
     deliveryNote: product.delivery?.note || '',
     imageFiles: [],
+    videoUrl: product.videoUrl || '',
+    videoPublicId: product.videoPublicId || '',
+    videoFile: null,
   };
 }
 
@@ -166,6 +172,25 @@ function AdminPage() {
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [activeTab, setActiveTab] = useState('overview');
+  const [productSearch, setProductSearch] = useState('');
+
+  const filteredProducts = useMemo(() => {
+    const q = productSearch.trim().toLowerCase();
+    if (!q) return products;
+    return products.filter(
+      (p) =>
+        p.name?.toLowerCase().includes(q) ||
+        p.brand?.toLowerCase().includes(q) ||
+        p.categoryLabel?.toLowerCase().includes(q) ||
+        p.category?.toLowerCase().includes(q),
+    );
+  }, [products, productSearch]);
+
+  const inStockCount = useMemo(
+    () => products.filter((p) => Number(p.stockLeft) > 0).length,
+    [products],
+  );
 
   async function refreshDashboard() {
     const [savedProducts, settingsResponse] = await Promise.all([
@@ -253,6 +278,10 @@ function AdminPage() {
       const matchedBrand = brands.find((brand) => brand.name.toLowerCase() === productForm.brand.trim().toLowerCase());
       const sameExistingBrand = editingProduct?.brand?.trim().toLowerCase() === productForm.brand.trim().toLowerCase();
 
+      const uploadedVideo = productForm.videoFile ? await uploadAdminVideo(productForm.videoFile) : null;
+      const videoUrl = uploadedVideo?.url || productForm.videoUrl || '';
+      const videoPublicId = uploadedVideo?.publicId || productForm.videoPublicId || '';
+
       const saved = await saveAdminProduct({
         name: productForm.name.trim(),
         brand: productForm.brand.trim(),
@@ -285,6 +314,8 @@ function AdminPage() {
         imagePublicIds: uploadedPublicIds.length ? uploadedPublicIds : (editingProduct?.imagePublicIds || []),
         thumbnail: images[0],
         images,
+        videoUrl,
+        videoPublicId,
         sizes: productForm.sizesText.split(',').map((size) => size.trim()).filter(Boolean),
         details: parseDetails(productForm.detailsText),
         stockLeft: Number(productForm.stockLeft) || 0,
@@ -488,18 +519,21 @@ function AdminPage() {
   };
 
   const startEditing = (product) => {
+    setActiveTab('products');
     setEditingProduct(product);
     setProductForm(productToForm(product, categoryOptions));
     const imgs = product.images?.length
       ? [...product.images]
       : product.image ? [product.image] : [];
     setExistingImages(imgs);
-    const formSection = document.getElementById('admin-product-section');
-    if (formSection) {
-      formSection.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    window.requestAnimationFrame(() => {
+      const formSection = document.getElementById('admin-product-section');
+      if (formSection) {
+        formSection.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
   };
 
   const cancelEditing = () => {
@@ -547,22 +581,132 @@ function AdminPage() {
     );
   }
 
+  const navItems = [
+    { id: 'overview', label: 'ড্যাশবোর্ড', icon: LayoutDashboard },
+    { id: 'products', label: 'প্রোডাক্ট', badge: products.length, icon: PackagePlus },
+    { id: 'hero', label: 'বড় ব্যানার', badge: heroSlides.length, icon: ImagePlus },
+    { id: 'side', label: 'পাশের অফার', icon: Sparkles },
+    { id: 'videos', label: 'Customer Videos', badge: customerVideos.length, icon: Film },
+  ];
+
+  const activeNav = navItems.find((item) => item.id === activeTab) || navItems[0];
+
   return (
-    <main className="admin-dashboard">
-      <header className="admin-header">
-        <div>
+    <div className="admin-shell">
+      <aside className="admin-sidebar" aria-label="অ্যাডমিন নেভিগেশন">
+        <div className="admin-sidebar__brand">
           <div className="admin-eyebrow">PRICE BUSTER SHOP</div>
-          <h1>অ্যাডমিন ড্যাশবোর্ড</h1>
-          <p>প্রোডাক্ট, ব্যানার এবং customer video পরিচালনা করুন।</p>
+          <h2>Admin Panel</h2>
         </div>
-        <button type="button" className="admin-button admin-button--light" onClick={handleLogout}>
-          <LogOut size="1rem" /> লগআউট
-        </button>
-      </header>
 
-      {error ? <div className="admin-alert admin-alert--error" role="alert">{error}</div> : null}
-      {message ? <div className="admin-alert admin-alert--success" role="status">{message}</div> : null}
+        <nav className="admin-sidebar__nav">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                className={`admin-nav-btn ${isActive ? 'admin-nav-btn--active' : ''}`}
+                onClick={() => setActiveTab(item.id)}
+              >
+                <Icon size="1.0625rem" aria-hidden="true" />
+                <span className="admin-nav-btn__label">{item.label}</span>
+                {item.badge !== undefined ? (
+                  <span className="admin-nav-btn__badge">{item.badge}</span>
+                ) : null}
+              </button>
+            );
+          })}
+        </nav>
 
+        <div className="admin-sidebar__footer">
+          <button type="button" className="admin-nav-btn admin-nav-btn--logout" onClick={handleLogout}>
+            <LogOut size="1.0625rem" aria-hidden="true" />
+            <span className="admin-nav-btn__label">লগআউট</span>
+          </button>
+        </div>
+      </aside>
+
+      <main className="admin-main">
+        <header className="admin-topbar">
+          <div>
+            <h1>{activeNav.label}</h1>
+            <p>প্রোডাক্ট, ব্যানার এবং customer video পরিচালনা করুন।</p>
+          </div>
+        </header>
+
+        {error ? <div className="admin-alert admin-alert--error" role="alert">{error}</div> : null}
+        {message ? <div className="admin-alert admin-alert--success" role="status">{message}</div> : null}
+
+        {activeTab === 'overview' ? (
+          <>
+            <section className="admin-stats" aria-label="ড্যাশবোর্ড সারসংক্ষেপ">
+              <div className="admin-stat-card">
+                <div className="admin-stat-card__icon"><Package size="1.25rem" /></div>
+                <div>
+                  <span className="admin-stat-card__label">মোট প্রোডাক্ট</span>
+                  <strong className="admin-stat-card__value">{products.length}</strong>
+                </div>
+              </div>
+              <div className="admin-stat-card">
+                <div className="admin-stat-card__icon"><LayoutDashboard size="1.25rem" /></div>
+                <div>
+                  <span className="admin-stat-card__label">ইন-স্টক প্রোডাক্ট</span>
+                  <strong className="admin-stat-card__value">{inStockCount}</strong>
+                </div>
+              </div>
+              <div className="admin-stat-card">
+                <div className="admin-stat-card__icon"><ImagePlus size="1.25rem" /></div>
+                <div>
+                  <span className="admin-stat-card__label">বড় ব্যানার</span>
+                  <strong className="admin-stat-card__value">{heroSlides.length}</strong>
+                </div>
+              </div>
+              <div className="admin-stat-card">
+                <div className="admin-stat-card__icon"><Film size="1.25rem" /></div>
+                <div>
+                  <span className="admin-stat-card__label">Customer Videos</span>
+                  <strong className="admin-stat-card__value">{customerVideos.length}/30</strong>
+                </div>
+              </div>
+            </section>
+
+            <section className="admin-panel">
+              <div className="admin-panel__heading admin-panel__heading--split">
+                <div className="admin-panel__heading-title">
+                  <Package size="1.25rem" />
+                  <div><h2>সাম্প্রতিক প্রোডাক্ট</h2><p>সর্বশেষ যোগ করা প্রোডাক্টগুলো</p></div>
+                </div>
+                <button type="button" className="admin-button" onClick={() => setActiveTab('products')}>
+                  সব প্রোডাক্ট দেখুন
+                </button>
+              </div>
+              {products.length ? (
+                <div className="admin-products">
+                  {products.slice(0, 5).map((product) => (
+                    <article className="admin-product" key={product.mongoId}>
+                      <CloudImage
+                        publicId={product.image}
+                        alt=""
+                        className="admin-product__image"
+                        imageClassName="admin-product__image-content"
+                        aspectRatio="1 / 1"
+                      />
+                      <div className="admin-product__info">
+                        <strong>{product.name}</strong>
+                        <span>{product.categoryLabel || product.category} · ৳ {Number(product.price).toLocaleString('en-BD')} · স্টক {product.stockLeft}</span>
+                      </div>
+                      <button type="button" className="admin-icon-button" onClick={() => startEditing(product)} aria-label={`${product.name} সম্পাদনা`}><Pencil size="1.0625rem" /></button>
+                    </article>
+                  ))}
+                </div>
+              ) : <p className="admin-empty">এখনো কোনো প্রোডাক্ট যোগ করা হয়নি।</p>}
+            </section>
+          </>
+        ) : null}
+
+      {activeTab === 'hero' ? (
       <section className="admin-panel">
         <div className="admin-panel__heading">
           <ImagePlus size="1.25rem" />
@@ -616,7 +760,9 @@ function AdminPage() {
           )) : <p className="admin-empty">এখনো কোনো বড় ব্যানার যোগ করা হয়নি।</p>}
         </div>
       </section>
+      ) : null}
 
+      {activeTab === 'side' ? (
       <section className="admin-panel">
         <div className="admin-panel__heading">
           <ImagePlus size="1.25rem" />
@@ -658,7 +804,9 @@ function AdminPage() {
           </div>
         </form>
       </section>
+      ) : null}
 
+      {activeTab === 'videos' ? (
       <section className="admin-panel">
         <div className="admin-panel__heading">
           <ImagePlus size="1.25rem" />
@@ -696,7 +844,10 @@ function AdminPage() {
           )) : <p className="admin-empty">এখনো কোনো ভিডিও যোগ করা হয়নি।</p>}
         </div>
       </section>
+      ) : null}
 
+      {activeTab === 'products' ? (
+      <>
       <section className="admin-panel" id="admin-product-section">
         <div className="admin-panel__heading">
           <PackagePlus size="1.25rem" />
@@ -783,6 +934,11 @@ function AdminPage() {
             <input type="file" accept="image/*" multiple onChange={(event) => setProductForm((current) => ({ ...current, imageFiles: Array.from(event.target.files || []) }))} />
             <span>{productForm.imageFiles.length ? `${productForm.imageFiles.length}টি নতুন ছবি বাছাই করা হয়েছে` : 'এক বা একাধিক ছবি বাছুন · সর্বোচ্চ ৫০ MB প্রতি ছবি'}</span>
           </label>
+          <label className="admin-upload admin-form__wide">
+            প্রোডাক্ট ভিডিও <span className="admin-hint">(ঐচ্ছিক · সর্বোচ্চ ৫০ MB)</span>
+            <input type="file" accept="video/*" onChange={(event) => setProductForm((current) => ({ ...current, videoFile: event.target.files?.[0] || null }))} />
+            <span>{productForm.videoFile?.name || (productForm.videoUrl ? 'বর্তমান ভিডিও সেট করা আছে · নতুন ভিডিও বাছুন' : 'ভিডিও বাছুন')}</span>
+          </label>
           <div className="admin-form__actions admin-form__wide">
             <button className="admin-button" type="submit" disabled={busy}>{busy ? 'সংরক্ষণ হচ্ছে…' : editingProduct ? 'পরিবর্তন সংরক্ষণ করুন' : 'প্রোডাক্ট সংরক্ষণ'}</button>
             {editingProduct ? <button className="admin-button admin-button--light" type="button" onClick={cancelEditing}>বাতিল</button> : null}
@@ -791,13 +947,24 @@ function AdminPage() {
       </section>
 
       <section className="admin-panel">
-        <div className="admin-panel__heading">
-          <PackagePlus size="1.25rem" />
-          <div><h2>সংরক্ষিত প্রোডাক্ট</h2><p>{products.length}টি প্রোডাক্ট</p></div>
+        <div className="admin-panel__heading admin-panel__heading--split">
+          <div className="admin-panel__heading-title">
+            <PackagePlus size="1.25rem" />
+            <div><h2>সংরক্ষিত প্রোডাক্ট</h2><p>{filteredProducts.length}টি প্রোডাক্ট দেখানো হচ্ছে</p></div>
+          </div>
+          <div className="admin-search">
+            <Search size="1rem" aria-hidden="true" />
+            <input
+              type="search"
+              placeholder="নাম, ব্র্যান্ড বা ক্যাটাগরি দিয়ে খুঁজুন…"
+              value={productSearch}
+              onChange={(event) => setProductSearch(event.target.value)}
+            />
+          </div>
         </div>
-        {products.length ? (
+        {filteredProducts.length ? (
           <div className="admin-products">
-            {products.map((product) => (
+            {filteredProducts.map((product) => (
               <article className="admin-product" key={product.mongoId}>
                 <CloudImage
                   publicId={product.image}
@@ -815,9 +982,12 @@ function AdminPage() {
               </article>
             ))}
           </div>
-        ) : <p className="admin-empty">এখনো কোনো প্রোডাক্ট যোগ করা হয়নি।</p>}
+        ) : <p className="admin-empty">{productSearch ? 'এই নামে কোনো প্রোডাক্ট পাওয়া যায়নি।' : 'এখনো কোনো প্রোডাক্ট যোগ করা হয়নি।'}</p>}
       </section>
-    </main>
+      </>
+      ) : null}
+      </main>
+    </div>
   );
 }
 

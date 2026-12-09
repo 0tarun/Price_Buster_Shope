@@ -100,7 +100,7 @@ function ProductPage() {
       }
     };
   }, [product]);
-  const isWishlisted = wishlistOverride?.id === product?.id
+  const isWishlisted = product && wishlistOverride?.id === product.id
     ? wishlistOverride.value
     : Boolean(product && getSavedProductIds().includes(product.id));
 

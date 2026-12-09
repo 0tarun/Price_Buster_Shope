@@ -215,6 +215,252 @@
   cursor: pointer;
 }
 
+/* ─── Stats Bar ─── */
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.admin-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.125rem 1.25rem;
+  border: 1px solid rgba(74, 6, 38, 0.06);
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(43, 43, 43, 0.04);
+}
+
+.admin-stat-card__icon {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: rgba(74, 6, 38, 0.07);
+  color: #4a0626;
+}
+
+.admin-stat-card__label {
+  display: block;
+  color: #8a817a;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.admin-stat-card__value {
+  display: block;
+  margin-top: 0.125rem;
+  color: #2b2b2b;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ─── Tabs ─── */
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.375rem;
+  border: 1px solid #e9e4de;
+  border-radius: 0.875rem;
+  background: #fff;
+}
+
+.admin-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.125rem;
+  border: none;
+  border-radius: 0.625rem;
+  background: transparent;
+  color: #6b635b;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.admin-tab:hover {
+  background: #f7f5f2;
+  color: #2b2b2b;
+}
+
+.admin-tab--active {
+  background: #4a0626;
+  color: #fff;
+}
+
+.admin-tab--active:hover {
+  background: #5c0d33;
+  color: #fff;
+}
+
+/* ─── Split Heading & Search ─── */
+.admin-panel__heading--split {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.admin-panel__heading-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.admin-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: min(100%, 18rem);
+  padding: 0 0.875rem;
+  border: 1.5px solid #e4dfd9;
+  border-radius: 0.625rem;
+  background: #faf9f7;
+  color: #8a817a;
+}
+
+.admin-search input {
+  width: 100%;
+  min-height: 2.375rem;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #2b2b2b;
+  font-size: 0.875rem;
+}
+
+.admin-search:focus-within {
+  border-color: #4a0626;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(74, 6, 38, 0.08);
+}
+
+/* ─── Production Sidebar Shell ─── */
+.admin-shell {
+  display: grid;
+  grid-template-columns: 16.5rem minmax(0, 1fr);
+  min-height: 100vh;
+  background: #f7f5f2;
+}
+
+.admin-sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 1.5rem 1rem;
+  background: linear-gradient(180deg, #4a0626 0%, #36041b 100%);
+  color: #fff;
+}
+
+.admin-sidebar__brand {
+  padding: 0 0.625rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.admin-sidebar__brand h2 {
+  margin-top: 0.25rem;
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.admin-sidebar__nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin-top: 1.25rem;
+}
+
+.admin-sidebar__footer {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.admin-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem 0.875rem;
+  border: none;
+  border-radius: 0.625rem;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.admin-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.admin-nav-btn--active {
+  background: #fff;
+  color: #4a0626;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+.admin-nav-btn--active:hover {
+  background: #fff;
+  color: #4a0626;
+}
+
+.admin-nav-btn__label {
+  flex: 1;
+}
+
+.admin-nav-btn__badge {
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.admin-nav-btn--active .admin-nav-btn__badge {
+  background: rgba(74, 6, 38, 0.1);
+  color: #4a0626;
+}
+
+.admin-nav-btn--logout {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.admin-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+  padding: 2rem 2.5rem;
+}
+
+.admin-topbar h1 {
+  color: #2b2b2b;
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.admin-topbar p {
+  margin-top: 0.25rem;
+  color: #7a726b;
+  font-size: 0.875rem;
+}
+
 /* ─── Login Page ─── */
 .admin-login {
   display: grid;

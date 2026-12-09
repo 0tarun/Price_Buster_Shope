@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import CloudImage from '@/components/ui/CloudImage';
 
@@ -32,7 +33,7 @@ export function Lightbox({ isOpen, images, activeIndex, onClose, onNext, onPrev,
   }
 
   if (mode === 'video') {
-    return (
+    return createPortal(
       <div className="product-lightbox" onClick={onClose} role="dialog" aria-modal="true" aria-label="Product video preview">
         <div className="product-lightbox__inner product-lightbox__inner--video" onClick={(event) => event.stopPropagation()}>
           <button type="button" className="product-lightbox__close" onClick={onClose} aria-label="Close video viewer">
@@ -41,7 +42,8 @@ export function Lightbox({ isOpen, images, activeIndex, onClose, onNext, onPrev,
 
           <video className="product-lightbox__video" controls playsInline preload="metadata" src={videoUrl} />
         </div>
-      </div>
+      </div>,
+      document.body,
     );
   }
 
@@ -51,7 +53,7 @@ export function Lightbox({ isOpen, images, activeIndex, onClose, onNext, onPrev,
 
   const image = images[activeIndex] || images[0];
 
-  return (
+  return createPortal(
     <div className="product-lightbox" onClick={onClose} role="dialog" aria-modal="true" aria-label="Product image gallery">
       <div className="product-lightbox__inner" onClick={(event) => event.stopPropagation()}>
         <button type="button" className="product-lightbox__close" onClick={onClose} aria-label="Close image viewer">
@@ -74,7 +76,8 @@ export function Lightbox({ isOpen, images, activeIndex, onClose, onNext, onPrev,
           <ChevronRight size="1.5rem" strokeWidth={2} />
         </button>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

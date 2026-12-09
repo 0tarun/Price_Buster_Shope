@@ -3,9 +3,8 @@ import { Play, Search } from 'lucide-react';
 import CloudImage from '@/components/ui/CloudImage';
 import { Lightbox } from '@/features/product/components/Lightbox';
 
-const productVideoUrl = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
-
 export function Gallery({ product }) {
+  const productVideoUrl = product?.videoUrl || '';
   const images = useMemo(() => {
     const cloudName = product?.imageAsset?.cloudName;
     if (product?.imagePublicIds?.length) {
@@ -77,17 +76,19 @@ export function Gallery({ product }) {
           </button>
         ))}
 
-        <button
-          type="button"
-          className={isVideoActive ? 'product-gallery__thumb product-gallery__thumb--video product-gallery__thumb--active' : 'product-gallery__thumb product-gallery__thumb--video'}
-          onClick={openVideo}
-          aria-label="Play product video"
-        >
-          <div className="product-gallery__video-overlay">
-            <Play size="0.875rem" strokeWidth={2} fill="currentColor" />
-            <span>Video</span>
-          </div>
-        </button>
+        {productVideoUrl ? (
+          <button
+            type="button"
+            className={isVideoActive ? 'product-gallery__thumb product-gallery__thumb--video product-gallery__thumb--active' : 'product-gallery__thumb product-gallery__thumb--video'}
+            onClick={openVideo}
+            aria-label="Play product video"
+          >
+            <div className="product-gallery__video-overlay">
+              <Play size="0.875rem" strokeWidth={2} fill="currentColor" />
+              <span>Video</span>
+            </div>
+          </button>
+        ) : null}
       </div>
 
       <Lightbox
