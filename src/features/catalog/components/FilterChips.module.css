@@ -1,0 +1,31 @@
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) 0;
+}
+
+.chips button {
+  min-height: 2rem;
+  padding: 0 var(--space-3);
+  border: 0.0625rem solid var(--line);
+  border-radius: 62.4375rem;
+  background: var(--beige);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-small);
+  cursor: pointer;
+}
+
+.chips .clear {
+  border-color: transparent;
+  background: transparent;
+  color: var(--burgundy);
+  font-weight: 600;
+}
+
+.chips button:focus-visible {
+  outline: 0.125rem solid var(--burgundy);
+  outline-offset: 0.125rem;
+}

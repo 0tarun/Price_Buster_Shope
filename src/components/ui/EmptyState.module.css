@@ -1,0 +1,32 @@
+.state {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-12) var(--space-4);
+  color: var(--text);
+  text-align: center;
+}
+
+.state p {
+  max-width: 34rem;
+  color: var(--muted);
+}
+
+.state a,
+.state button {
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  border: 0.0625rem solid var(--burgundy);
+  border-radius: 0.5rem;
+  background: var(--burgundy);
+  color: var(--white);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.state a:focus-visible,
+.state button:focus-visible {
+  outline: 0.125rem solid var(--burgundy);
+  outline-offset: 0.125rem;
+}

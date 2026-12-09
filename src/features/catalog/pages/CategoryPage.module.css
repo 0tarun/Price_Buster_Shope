@@ -1,0 +1,5 @@
+.loading {
+  width: min(100% - 2rem, var(--container-max));
+  margin: 0 auto;
+  padding: var(--space-8) 0;
+}

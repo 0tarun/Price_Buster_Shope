@@ -1,0 +1,173 @@
+
+@media (max-width: 639px) {
+  .account-page,
+  .account-login {
+    padding-right: 1.25rem;
+    padding-left: 1.25rem;
+  }
+
+  .account-page__heading h1 {
+    font-size: var(--text-h2);
+  }
+
+  .account-login {
+    min-height: 0;
+    padding-top: var(--space-3);
+    padding-bottom: var(--space-8);
+  }
+
+  .account-login__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    min-height: 0;
+  }
+
+  .account-login__card {
+    width: 100%;
+    padding: 0.875rem 0 0;
+  }
+
+  .account-login__heading h1 {
+    font-size: 1.5625rem;
+  }
+
+  .account-login__register-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .account-login__register-row .account-login__password-note {
+    grid-column: auto;
+  }
+
+  .account-login__promo {
+    order: 2;
+    width: 100%;
+    margin: 0;
+    padding: 1.25rem;
+  }
+
+  .account-login__promo h2 {
+    font-size: 1.3125rem;
+  }
+
+  .account-layout {
+    margin-top: var(--space-6);
+  }
+
+  .account-form__grid,
+  .account-address-grid,
+  .account-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .account-section__header {
+    align-items: flex-start;
+  }
+
+  .account-section__header h2 {
+    font-size: var(--text-2xl);
+  }
+
+  .account-section__header > .account-button,
+  .account-section__header > .account-text-link {
+    align-self: flex-end;
+  }
+
+  .account-button,
+  .account-form__actions {
+    width: 100%;
+  }
+
+  .account-form__actions {
+    flex-direction: column;
+  }
+
+  .account-form__actions > button {
+    width: 100%;
+  }
+
+  .account-order-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.625rem;
+  }
+
+  .account-order-row__total {
+    grid-column: 1 / -1;
+  }
+
+  .account-wishlist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-3);
+  }
+
+  .account-wishlist-grid .product-card__image-box {
+    aspect-ratio: 1.8 / 1;
+  }
+
+  .account-wishlist-grid .product-card__price {
+    font-size: 1.0625rem;
+  }
+
+  .account-wishlist-grid .product-card__old-price {
+    font-size: var(--text-xs);
+  }
+
+  .account-wishlist-grid .product-card__price-row {
+    gap: 0.375rem;
+  }
+
+  .account-section--spaced {
+    margin-top: 2.5rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .account-wishlist-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .account-sidebar__link,
+  .account-sidebar__logout,
+  .account-stat,
+  .account-button,
+  .account-field > input,
+  .account-password-wrap > input {
+    transition-duration: 0.01ms;
+  }
+}
+
+.account-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 1.875rem;
+}
+
+.account-overview__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.875rem;
+}
+
+.account-overview-stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.375rem;
+  min-width: 0;
+  min-height: 5.75rem;
+  padding: var(--space-4) 1.25rem;
+  border-radius: 0.5rem;
+  background: var(--beige);
+  transition: background-color 160ms ease;
+}
+
+.account-overview-stat:hover {
+  background: var(--pink-soft);
+}
+
+.account-overview-stat:focus-visible {
+  outline: 0.125rem solid var(--burgundy);
+  outline-offset: 0.125rem;
+}

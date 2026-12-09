@@ -1,0 +1,54 @@
+.page {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: clamp(var(--space-8), 8vw, var(--space-12)) var(--space-4);
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--burgundy);
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.page h1 {
+  color: var(--text);
+  font-size: clamp(var(--text-3xl), 3vw, var(--text-h2));
+}
+
+.page p {
+  max-width: 36rem;
+  color: var(--muted);
+}
+
+.homeLink {
+  padding: var(--space-3) var(--space-4);
+  border-radius: 0.5rem;
+  background: var(--burgundy);
+  color: var(--white);
+  font-weight: 600;
+}
+
+.topCategories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.topCategories a {
+  padding: var(--space-3) var(--space-4);
+  border: 0.0625rem solid var(--line);
+  border-radius: 0.5rem;
+  color: var(--text);
+}
+
+.homeLink:focus-visible,
+.topCategories a:focus-visible {
+  outline: 0.125rem solid var(--burgundy);
+  outline-offset: 0.125rem;
+}

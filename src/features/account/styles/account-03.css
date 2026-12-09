@@ -1,0 +1,171 @@
+
+.account-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4375rem;
+  min-width: 0;
+  color: var(--text);
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+
+.account-field > input,
+.account-password-wrap > input {
+  width: 100%;
+  height: 2.75rem;
+  padding: 0 var(--space-4);
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  outline: none;
+  background: var(--beige);
+  color: var(--text);
+  font-size: var(--text-md);
+  font-weight: 400;
+  transition: border-color 150ms ease;
+}
+
+.account-field > input:focus,
+.account-password-wrap > input:focus {
+  border-color: var(--burgundy);
+}
+
+.account-field > input[aria-invalid="true"],
+.account-password-wrap > input[aria-invalid="true"] {
+  border-color: #B42318;
+}
+
+.account-field input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.account-field--password {
+  width: 100%;
+}
+
+.account-password-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.account-password-wrap > input {
+  padding-right: var(--space-12);
+}
+
+.account-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  transform: translateY(-50%);
+  border-radius: 0.25rem;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.account-field__error {
+  color: #B42318;
+  font-size: var(--text-sm);
+  font-weight: 400;
+}
+
+.account-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.5rem;
+  padding: 0 var(--space-6);
+  border: 0;
+  border-radius: 0.25rem;
+  background: var(--burgundy);
+  color: var(--white);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, opacity 160ms ease;
+}
+
+.account-button:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.account-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.account-button--secondary {
+  background: var(--pink-soft);
+  color: var(--burgundy);
+}
+
+.account-button--secondary:hover:not(:disabled) {
+  background: var(--active-item);
+}
+
+.account-button--quiet {
+  background: transparent;
+  color: var(--burgundy);
+}
+
+.account-button--preferences {
+  margin-top: var(--space-8);
+  background: var(--pink-soft);
+  color: var(--burgundy);
+}
+
+.account-button--preferences:hover:not(:disabled),
+.account-button--preferences.is-dirty {
+  background: var(--burgundy);
+  color: var(--white);
+}
+
+.account-preferences__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.account-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: fit-content;
+  color: var(--text);
+  font-size: var(--text-md);
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.account-checkbox input {
+  position: absolute;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.account-checkbox__box {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 1rem;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid var(--muted);
+  border-radius: 0.1875rem;
+  background: var(--white);
+}
+
+.account-checkbox input:checked + .account-checkbox__box {
+  border-color: var(--burgundy);
+  background: var(--burgundy);
+}

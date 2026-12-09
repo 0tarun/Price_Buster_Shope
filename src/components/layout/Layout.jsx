@@ -1,9 +1,9 @@
 import { Suspense, useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import Footer from '../Footer';
-import Header from '../Header';
-import ScrollToTop from '../ScrollToTop';
-import { useCart } from '../../context/useCart';
+import Footer from '@/components/layout/Footer';
+import Header from '@/components/layout/Header';
+import ScrollToTop from '@/app/ScrollToTop';
+import { useCart } from '@/features/cart/context/useCart';
 
 function Layout() {
   const { pathname } = useLocation();
@@ -14,19 +14,19 @@ function Layout() {
     if (isAccountArea) return;
 
     const titles = {
-      '/': 'Prize Buster Shop',
-      '/blog': 'The Journal · Prize Buster Shop',
-      '/cart': 'Your bag · Prize Buster Shop',
-      '/sale': 'Winter sale · Prize Buster Shop',
-      '/new': 'New arrivals · Prize Buster Shop',
-      '/deals': "Today's deals · Prize Buster Shop",
-      '/help': 'Help & support · Prize Buster Shop',
-      '/search': 'Search · Prize Buster Shop',
+      '/': 'Price Buster Shop',
+      '/blog': 'The Journal · Price Buster Shop',
+      '/cart': 'Your bag · Price Buster Shop',
+      '/sale': 'Winter sale · Price Buster Shop',
+      '/new': 'New arrivals · Price Buster Shop',
+      '/deals': "Today's deals · Price Buster Shop",
+      '/help': 'Help & support · Price Buster Shop',
+      '/search': 'Search · Price Buster Shop',
     };
     const title = titles[pathname]
-      || (pathname.startsWith('/product/') ? 'Product details · Prize Buster Shop' : null)
-      || (pathname.startsWith('/category/') ? 'Shop by category · Prize Buster Shop' : null)
-      || 'Prize Buster Shop';
+      || (pathname.startsWith('/product/') ? 'Product details · Price Buster Shop' : null)
+      || (pathname.startsWith('/c/') ? 'Shop by category · Price Buster Shop' : null)
+      || 'Price Buster Shop';
     document.title = title;
   }, [isAccountArea, pathname]);
 

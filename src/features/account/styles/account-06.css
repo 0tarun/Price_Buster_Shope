@@ -1,0 +1,125 @@
+
+.account-login__options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  margin-top: -0.1875rem;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.account-login__options a {
+  color: var(--burgundy);
+}
+
+.account-login__options a:hover,
+.account-login__options a:focus-visible {
+  text-decoration: underline;
+}
+
+.account-login__remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  cursor: pointer;
+}
+
+.account-login__remember input {
+  width: 0.8125rem;
+  height: 0.8125rem;
+  accent-color: var(--burgundy);
+}
+
+.account-login__password-note {
+  margin-top: -0.4375rem;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.account-login__submit {
+  width: 100%;
+  margin-top: 0.0625rem;
+}
+
+.account-login__divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.account-login__divider::before,
+.account-login__divider::after {
+  height: 0.0625rem;
+  flex: 1;
+  background: var(--line);
+  content: '';
+}
+
+.account-login__google {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  width: 100%;
+  min-height: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  background: var(--beige);
+  color: var(--muted);
+  cursor: not-allowed;
+  font-size: var(--text-small);
+  font-weight: 500;
+  opacity: 1;
+}
+
+.account-login__google-mark {
+  color: #4285F4;
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+@media (max-width: 1023px) {
+  .account-login__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(21.25rem, 0.95fr);
+    gap: 2.25rem;
+  }
+
+  .account-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .account-sidebar {
+    min-height: 0;
+    padding: 0.625rem;
+  }
+
+  .account-sidebar__welcome {
+    display: none;
+  }
+
+  .account-sidebar__nav {
+    flex-direction: row;
+    overflow-x: auto;
+    margin-top: 0;
+    padding-bottom: 0.125rem;
+    scrollbar-width: thin;
+  }
+
+  .account-sidebar__link {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .account-sidebar__logout {
+    width: auto;
+    min-height: 2.25rem;
+    margin-top: var(--space-2);
+    align-self: flex-end;
+  }
+}

@@ -1,0 +1,112 @@
+
+.hero__deal-card h3 {
+  margin-top: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--white);
+}
+
+.hero__deal-card p {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.hero__deal-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.875rem;
+  margin-top: var(--space-3);
+}
+
+.hero__deal-price {
+  font-size: clamp(1.4875rem, 1.728rem, 2.0125rem);
+  font-weight: 700;
+  color: var(--white);
+}
+
+.hero__deal-old-price {
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: line-through;
+}
+
+.hero__deal-timer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  font-size: var(--text-small);
+}
+
+.hero__deal-timer-label {
+  color: rgba(255, 255, 255, 0.78);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+
+.hero__deal-timer-value {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.hero__deal-button {
+  width: 100%;
+  margin-top: 0.875rem;
+}
+
+@media (max-width: 1023px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__sidebar {
+    min-height: auto;
+    padding-bottom: var(--space-2);
+  }
+
+  .hero__sidebar-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero__banner {
+    min-height: 22.5rem;
+  }
+
+  .hero__deal-card {
+    min-height: 26.25rem;
+  }
+
+  .hero__deal-content {
+    min-height: 26.25rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .hero__banner::after {
+    background: linear-gradient(0deg, rgba(35, 12, 24, 0.88) 0%, rgba(35, 12, 24, 0.66) 58%, rgba(35, 12, 24, 0.12) 100%);
+  }
+
+  .hero__banner-copy {
+    width: 100%;
+    min-height: 25rem;
+    padding: 1.75rem 1.25rem 5.5rem;
+  }
+
+  .hero__slider-controls {
+    right: 1.25rem;
+    bottom: 1.25rem;
+  }
+
+  .hero__deal-card {
+    min-height: 26.25rem;
+  }
+
+  .hero__deal-content {
+    padding: var(--space-4);
+  }
+}
+
+
