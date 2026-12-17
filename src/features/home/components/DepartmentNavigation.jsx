@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import CategoryLink from '@/features/catalog/components/CategoryLink';
+import { useHeroCategories } from '@/features/home/context/useHeroCategories';
 import styles from './DepartmentNavigation.module.css';
 
 const icons = { Sparkles, Home, CircleDot, Gem, HeartPulse, Star, Target, LayoutGrid };
@@ -22,6 +23,7 @@ function DepartmentNavigation({ tree = [], isLoading, error, onRetry }) {
   const [activeId, setActiveId] = useState('');
   const triggerRefs = useRef(new Map());
   const openTimer = useRef(null);
+  const { setFullHero } = useHeroCategories();
 
   useEffect(() => () => window.clearTimeout(openTimer.current), []);
 
@@ -43,7 +45,7 @@ function DepartmentNavigation({ tree = [], isLoading, error, onRetry }) {
   };
 
   return (
-    <aside className={`hero__sidebar ${styles.sidebar}`} onKeyDown={(event) => {
+    <aside id="home-department-navigation" className={`hero__sidebar ${styles.sidebar}`} onKeyDown={(event) => {
       if (event.key === 'Escape') {
         closeMenu();
         triggerRefs.current.get(openId)?.focus();
@@ -87,6 +89,7 @@ function DepartmentNavigation({ tree = [], isLoading, error, onRetry }) {
                       openFromKeyboard(department);
                     }
                   }}
+                  onClick={() => setFullHero(false)}
                   onFocus={() => children.length && setOpenId(department.id)}
                 >
                   <Icon size="1.125rem" strokeWidth={1.7} aria-hidden="true" />
@@ -98,9 +101,9 @@ function DepartmentNavigation({ tree = [], isLoading, error, onRetry }) {
                 <nav className={styles.flyout} data-category-flyout aria-label={`${department.name} categories`}>
                   {children.map((child) => (
                     <div className={styles.flyoutGroup} key={child.id}>
-                      <CategoryLink to={`/c/${child.path}`} className={styles.flyoutHeading}>{child.name}</CategoryLink>
+                      <CategoryLink to={`/c/${child.path}`} className={styles.flyoutHeading} onClick={() => setFullHero(false)}>{child.name}</CategoryLink>
                       {child.children?.map((leaf) => (
-                        <CategoryLink to={`/c/${leaf.path}`} className={styles.flyoutLink} key={leaf.id}>{leaf.name}</CategoryLink>
+                        <CategoryLink to={`/c/${leaf.path}`} className={styles.flyoutLink} key={leaf.id} onClick={() => setFullHero(false)}>{leaf.name}</CategoryLink>
                       ))}
                     </div>
                   ))}

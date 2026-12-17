@@ -4,6 +4,7 @@ import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
 import ScrollToTop from '@/app/ScrollToTop';
 import { useCart } from '@/features/cart/context/useCart';
+import { HeroCategoryProvider } from '@/features/home/context/HeroCategoryContext.jsx';
 
 function Layout() {
   const { pathname } = useLocation();
@@ -31,17 +32,19 @@ function Layout() {
   }, [isAccountArea, pathname]);
 
   return (
-    <div className="app-shell">
-      <ScrollToTop />
-      <Header />
-      <main id="main" className={isAccountArea ? 'layout__main layout__main--fluid' : 'page-shell'}>
-        <Suspense fallback={<div className="page-loader-wrap"><div className="page-loader">Loading…</div></div>}>
-          <Outlet />
-        </Suspense>
-      </main>
-      <Footer />
-      {toast ? <div className="toast" role="status" aria-live="polite">{toast}</div> : null}
-    </div>
+    <HeroCategoryProvider>
+      <div className="app-shell">
+        <ScrollToTop />
+        <Header />
+        <main id="main" className={isAccountArea ? 'layout__main layout__main--fluid' : 'page-shell'}>
+          <Suspense fallback={<div className="page-loader-wrap"><div className="page-loader">Loading…</div></div>}>
+            <Outlet />
+          </Suspense>
+        </main>
+        <Footer />
+        {toast ? <div className="toast" role="status" aria-live="polite">{toast}</div> : null}
+      </div>
+    </HeroCategoryProvider>
   );
 }
 

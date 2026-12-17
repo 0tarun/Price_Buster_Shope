@@ -19,6 +19,24 @@
   min-height: 0;
 }
 
+.hero-grid--full-hero {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+  transition: grid-template-columns 300ms ease;
+}
+
+.hero-grid--full-hero.hero-grid--side {
+  grid-template-columns: minmax(0, 1fr) clamp(15.625rem, 18.24rem, 20rem);
+}
+
+.hero-grid--full-hero .hero__sidebar {
+  display: none;
+}
+
+.hero-grid--full-hero .hero__banner {
+  min-height: 28.75rem;
+}
+
 .hero__sidebar,
 .hero__deal-card,
 .hero__banner {

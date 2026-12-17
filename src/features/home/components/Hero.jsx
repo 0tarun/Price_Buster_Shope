@@ -6,6 +6,7 @@ import CloudImage from '@/components/ui/CloudImage';
 import DepartmentNavigation from '@/features/home/components/DepartmentNavigation';
 import { useCategoryTree } from '@/features/catalog/hooks/useCategoryTree';
 import { getHomepageSettings } from '@/services/catalogApi';
+import { useHeroCategories } from '@/features/home/context/useHeroCategories';
 import '@/features/home/components/Hero.css';
 
 const Hero = () => {
@@ -20,6 +21,7 @@ const Hero = () => {
     queryFn: ({ signal }) => getHomepageSettings({ signal }),
   });
   const departmentQuery = useCategoryTree();
+  const { fullHero } = useHeroCategories();
   const slides = (homepageQuery.data?.heroSlides || []).filter((item) => item?.image);
   const sideBanner = homepageQuery.data?.sideBanner?.image ? homepageQuery.data.sideBanner : null;
 
@@ -59,7 +61,7 @@ const Hero = () => {
   const slide = slides[activeIndex];
   const slideLines = slide?.title.split('\n') || [];
   const goToSlide = (nextIndex) => setCurrent(nextIndex);
-  const heroClass = `hero-grid${slide ? ' hero-grid--main' : ''}${sideBanner ? ' hero-grid--side' : ''}`;
+  const heroClass = `hero-grid${slide ? ' hero-grid--main' : ''}${sideBanner ? ' hero-grid--side' : ''}${fullHero ? ' hero-grid--full-hero' : ''}`;
   const offerEnd = Date.parse(sideBanner?.endTime || '');
   const offerSeconds = now === null ? 0 : Math.max(0, Math.floor((offerEnd - now) / 1000));
   const showOfferTimer = now !== null && Number.isFinite(offerEnd) && offerSeconds > 0;

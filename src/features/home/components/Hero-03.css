@@ -61,6 +61,11 @@
     grid-template-columns: 1fr;
   }
 
+  .hero-grid--full-hero.hero-grid--side {
+    grid-template-columns: 1fr;
+  }
+
+
   .hero__sidebar {
     min-height: auto;
     padding-bottom: var(--space-2);
