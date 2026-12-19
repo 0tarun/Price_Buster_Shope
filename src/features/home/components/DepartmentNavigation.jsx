@@ -22,17 +22,40 @@ function DepartmentNavigation({ tree = [], isLoading, error, onRetry }) {
   const [openId, setOpenId] = useState('');
   const [activeId, setActiveId] = useState('');
   const triggerRefs = useRef(new Map());
+  const sidebarRef = useRef(null);
   const openTimer = useRef(null);
+  const closeTimer = useRef(null);
   const { setFullHero } = useHeroCategories();
 
-  useEffect(() => () => window.clearTimeout(openTimer.current), []);
+  useEffect(() => () => {
+    window.clearTimeout(openTimer.current);
+    window.clearTimeout(closeTimer.current);
+  }, []);
+
+  useEffect(() => {
+    const closeOnOutsidePointer = (event) => {
+      if (!sidebarRef.current?.contains(event.target)) {
+        setOpenId('');
+      }
+    };
+    document.addEventListener('pointerdown', closeOnOutsidePointer);
+    return () => document.removeEventListener('pointerdown', closeOnOutsidePointer);
+  }, []);
 
   const openAfterIntent = (category) => {
     window.clearTimeout(openTimer.current);
+    window.clearTimeout(closeTimer.current);
     openTimer.current = window.setTimeout(() => setOpenId(category.id), 150);
   };
+  const closeAfterIntent = () => {
+    window.clearTimeout(openTimer.current);
+    window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => setOpenId(''), 150);
+  };
+  const keepMenuOpen = () => window.clearTimeout(closeTimer.current);
   const closeMenu = () => {
     window.clearTimeout(openTimer.current);
+    window.clearTimeout(closeTimer.current);
     setOpenId('');
   };
   const openFromKeyboard = (category) => {
@@ -45,7 +68,7 @@ function DepartmentNavigation({ tree = [], isLoading, error, onRetry }) {
   };
 
   return (
-    <aside id="home-department-navigation" className={`hero__sidebar ${styles.sidebar}`} onKeyDown={(event) => {
+    <aside ref={sidebarRef} id="home-department-navigation" className={`hero__sidebar ${styles.sidebar}`} onKeyDown={(event) => {
       if (event.key === 'Escape') {
         closeMenu();
         triggerRefs.current.get(openId)?.focus();
@@ -66,7 +89,7 @@ function DepartmentNavigation({ tree = [], isLoading, error, onRetry }) {
               className={styles.department}
               key={department.id}
               onMouseEnter={() => children.length && openAfterIntent(department)}
-              onMouseLeave={closeMenu}
+              onMouseLeave={closeAfterIntent}
               onFocusCapture={() => setActiveId(department.id)}
               onBlurCapture={(event) => {
                 if (!event.currentTarget.contains(event.relatedTarget)) setActiveId('');
@@ -98,15 +121,26 @@ function DepartmentNavigation({ tree = [], isLoading, error, onRetry }) {
                 </CategoryLink>
               </div>
               {isOpen && children.length ? (
-                <nav className={styles.flyout} data-category-flyout aria-label={`${department.name} categories`}>
-                  {children.map((child) => (
-                    <div className={styles.flyoutGroup} key={child.id}>
-                      <CategoryLink to={`/c/${child.path}`} className={styles.flyoutHeading} onClick={() => setFullHero(false)}>{child.name}</CategoryLink>
-                      {child.children?.map((leaf) => (
-                        <CategoryLink to={`/c/${leaf.path}`} className={styles.flyoutLink} key={leaf.id} onClick={() => setFullHero(false)}>{leaf.name}</CategoryLink>
-                      ))}
-                    </div>
-                  ))}
+                <nav
+                  className={styles.flyout}
+                  data-category-flyout
+                  aria-label={`${department.name} categories`}
+                  onMouseEnter={keepMenuOpen}
+                  onMouseLeave={closeAfterIntent}
+                >
+                  <div className={styles.flyoutHeader}>{department.name}</div>
+                  <div className={styles.flyoutList}>
+                    {children.map((child) => (
+                      <CategoryLink
+                        to={`/c/${child.path}`}
+                        className={styles.flyoutLink}
+                        key={child.id}
+                        onClick={() => setFullHero(false)}
+                      >
+                        {child.name}
+                      </CategoryLink>
+                    ))}
+                  </div>
                 </nav>
               ) : null}
             </div>
